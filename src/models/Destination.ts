@@ -28,6 +28,15 @@ const DestinationSchema: Schema = new Schema({
         count: { type: Number, default: 0 }
     },
     category: [{ type: String }]
-}, { timestamps: true });
+}, {
+    timestamps: true,
+    toJSON: { virtuals: true },    // This tells Mongoose to include virtuals when sending JSON
+    toObject: { virtuals: true }   // This tells Mongoose to include virtuals when converting to objects
+});
+
+// This creates a virtual field 'id' that mirrors '_id' as a string
+DestinationSchema.virtual('id').get(function (this: any) {
+    return this._id.toHexString();
+});
 
 export const Destination = mongoose.model<IDestination>('Destination', DestinationSchema);
